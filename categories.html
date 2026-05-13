@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحليل التصنيفات | Academic Platform</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1257a6;
+  --accent:#7c3aed;
+  --accent-light:#a78bfa;
+  --bg:#f4f8ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+  --hero-shadow:0 18px 40px rgba(124,58,237,.14);
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top right, rgba(124,58,237,.10), transparent 26%),
+    radial-gradient(circle at top left, rgba(25,118,210,.10), transparent 24%),
+    linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  font-family:Tahoma, Arial, sans-serif;
+}
+
+.wrap{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffffff 0%, #f8f6ff 45%, #eef6ff 100%);
+  border:1px solid rgba(167,139,250,.20);
+  border-radius:28px;
+  box-shadow:var(--hero-shadow);
+  padding:34px 30px;
+  margin-bottom:25px;
+  transition:.28s ease;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:auto auto -60px -60px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(124,58,237,.10), transparent 68%);
+  pointer-events:none;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  top:-70px;
+  left:-70px;
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(25,118,210,.10), transparent 70%);
+  pointer-events:none;
+}
+
+.hero:hover{
+  transform:translateY(-4px);
+  box-shadow:0 24px 50px rgba(124,58,237,.18);
+}
+
+.hero-head{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:12px;
+}
+
+.ai-circle{
+  width:68px;
+  height:68px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#7c3aed 0%, #1976d2 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 14px 30px rgba(25,118,210,.22);
+  flex:0 0 auto;
+  transition:.25s ease;
+}
+
+.hero:hover .ai-circle{
+  transform:rotate(-6deg) scale(1.04);
+}
+
+.hero h1{
+  margin:0;
+  font-size:38px;
+  font-weight:1000;
+  color:#111827;
+  letter-spacing:-.5px;
+}
+
+.hero .sub{
+  color:#6d5bd0;
+  font-size:14px;
+  font-weight:800;
+  margin-top:6px;
+  letter-spacing:.2px;
+}
+
+.hero p{
+  position:relative;
+  z-index:1;
+  color:#5b6474;
+  line-height:1.95;
+  margin:16px 0 0;
+  font-size:16px;
+  max-width:760px;
+}
+
+.actions{
+  position:relative;
+  z-index:1;
+  margin-top:18px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid #d7def0;
+  text-decoration:none;
+  font-weight:800;
+  color:#1976d2;
+  background:#fff;
+  transition:.22s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 6px 14px rgba(15,23,42,.04);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(15,23,42,.08);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#1976d2 0%, #1257a6 100%);
+  border-color:#1976d2;
+  color:#fff;
+}
+
+/* stats */
+.top-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  margin:22px 0;
+}
+
+.stat-card{
+  background:#fff;
+  border-radius:20px;
+  padding:22px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  transition:.22s ease;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 32px rgba(15,23,42,.10);
+}
+
+.stat-title{
+  color:#64748b;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.stat-value{
+  font-size:32px;
+  font-weight:1000;
+  color:#0f172a;
+}
+
+/* categories */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  transition:.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#7c3aed,#1976d2);
+  opacity:.95;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.01);
+  box-shadow:0 18px 35px rgba(15,23,42,.12);
+  border-color:#dbeafe;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 12px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(25,118,210,.10));
+  color:#5b4cc4;
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:12px;
+  border:1px solid rgba(124,58,237,.12);
+}
+
+.card h3{
+  margin:0 0 10px;
+  font-size:25px;
+  font-weight:1000;
+  color:#0f172a;
+}
+
+.card p{
+  margin:0;
+  color:#64748b;
+  line-height:1.8;
+  font-size:15px;
+}
+
+.loading{
+  text-align:center;
+  padding:26px;
+  color:#64748b;
+  font-weight:800;
+}
+
+.empty-box{
+  background:#fff;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  border:1px dashed #cbd5e1;
+  text-align:center;
+  padding:26px;
+  color:#64748b;
+  font-weight:800;
+}
+
+.footer{
+  margin-top:30px;
+  text-align:center;
+  color:#64748b;
+  padding:20px;
+}
+
+@media (max-width:768px){
+  .hero{
+    padding:24px 18px;
+  }
+
+  .hero-head{
+    align-items:flex-start;
+    gap:14px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .wrap{
+    padding:0 14px;
+  }
+
+  .ai-circle{
+    width:58px;
+    height:58px;
+    border-radius:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-head">
+      <div class="ai-circle">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true">
+          <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>تحليل التصنيفات</h1>
+        <div class="sub">AI Category Insights</div>
+      </div>
+    </div>
+
+    <p>
+      يقوم النظام بتحليل الأسئلة باستخدام الذكاء الاصطناعي لاكتشاف أكثر التصنيفات نشاطًا داخل المنصة، وعرض أهم المؤشرات التي تساعد المستخدم على فهم طبيعة المحتوى بشكل أسرع وأوضح.
+    </p>
+
+    <div class="actions">
+      <a href="home.html" class="btn">الرئيسية</a>
+      <a href="questions.html" class="btn btn-primary">عرض الأسئلة</a>
+    </div>
+  </div>
+
+ <div class="top-stats">
+
+  <div class="stat-card">
+    <div class="stat-title">عدد التصنيفات</div>
+    <div class="stat-value" id="catCount">0</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">الأكثر نشاطاً</div>
+    <div class="stat-value" id="topCat">-</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-title">عدد الأسئلة</div>
+    <div class="stat-value" id="qCount">0</div>
+  </div>
+
+</div>
+
+  <!-- AI ANALYSIS -->
+<div class="card" id="aiAnalysisBox" style="margin-bottom:20px;">
+  <div class="badge">تحليل ذكي بالذكاء الاصطناعي</div>
+  <p class="loading">جارٍ تحليل البيانات باستخدام الذكاء الاصطناعي...</p>
+</div>
+
+  <div id="categoriesBox" class="grid">
+    <div class="loading">جارٍ تحميل التصنيفات...</div>
+  </div>
+
+  <div class="footer">
+    © Academic Platform 2026
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:3000/api";
+
+function escapeHtml(str){
+  return (str || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+async function safeJson(res){
+  const text = await res.text();
+  try{
+    return JSON.parse(text);
+  }catch{
+    return null;
+  }
+}
+
+async function loadCategories(){
+  const box = document.getElementById("categoriesBox");
+
+  try{
+    const res = await fetch(`${API}/categories/stats`);
+    const data = await safeJson(res);
+
+    if(!res.ok || !data){
+      box.innerHTML = `<div class="empty-box">تعذر تحميل البيانات</div>`;
+      return;
+    }
+
+  
+
+    box.innerHTML = data.categories.map((c, i) => `
+      <div class="card">
+        <div class="badge">تصنيف ${i + 1}</div>
+        <h3>${escapeHtml(c.subject)}</h3>
+        <p>عدد الأسئلة ضمن هذا التصنيف: <strong>${c.total_questions}</strong></p>
+
+        <div class="actions" style="margin-top:14px;">
+          <a href="questions.html?subject=${encodeURIComponent(c.subject)}" class="btn btn-primary">
+            عرض الأسئلة
+          </a>
+        </div>
+      </div>
+    `).join("");
+
+  }catch{
+    box.innerHTML = `<div class="empty-box">حدث خطأ أثناء تحميل البيانات</div>`;
+  }
+}
+
+async function loadAIAnalysis(){
+  const box = document.getElementById("aiAnalysisBox");
+
+  try{
+    const res = await fetch(`${API}/ai/dashboard`);
+    const data = await safeJson(res);
+
+    if(!res.ok || !data){
+      box.innerHTML = `<div class="empty-box">تعذر تحليل البيانات</div>`;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="badge">تحليل ذكي بالذكاء الاصطناعي</div>
+      <p style="white-space:pre-line; line-height:2; color:#64748b; font-weight:700;">
+        ${escapeHtml(data.analysis || "لا يوجد تحليل متاح.")}
+      </p>
+    `;
+  }catch{
+    box.innerHTML = `<div class="empty-box">حدث خطأ أثناء تحليل البيانات</div>`;
+  }
+}
+
+async function loadAIStats(){
+  try{
+    const res = await fetch(`${API}/ai/dashboard`);
+    const data = await safeJson(res);
+
+    if(!res.ok || !data){
+      return;
+    }
+
+    document.getElementById("qCount").textContent = data.totalQuestions || 0;
+    document.getElementById("catCount").textContent = data.totalCategories || 0;
+    document.getElementById("topCat").textContent = data.topCategory || "-";
+
+  }catch{
+    console.log("AI stats error");
+  }
+}
+
+loadAIStats();
+loadCategories();
+loadAIAnalysis();
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

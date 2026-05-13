@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول | Academic Platform</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* نفس ستايل الهوم */
+    .navbar{
+      background:#fff;
+      border-bottom:1px solid #e5e7eb;
+      padding:14px 24px;
+    }
+    .navbar-inner{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      font-size:20px;
+      font-weight:900;
+      color:#1976d2;
+    }
+    .nav-links{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      padding:8px 14px;
+      border-radius:10px;
+      border:1px solid #1976d2;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:700;
+      background:#fff;
+      color:#1976d2;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn-primary{
+      background:#1976d2;
+      color:#fff;
+      border-color:#1976d2;
+    }
+    .wrap{
+      max-width:1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+    .auth-card{
+      max-width:520px;
+      margin: 40px auto;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(2,8,23,.08);
+    }
+    .auth-head{
+      text-align:center;
+      margin-bottom:14px;
+    }
+    .auth-head h2{
+      margin:0 0 6px;
+      font-size:28px;
+    }
+    .auth-head p{
+      margin:0;
+      color:#64748b;
+    }
+
+    .field{
+      position:relative;
+      margin-top:12px;
+    }
+    .field input{
+      width:100%;
+      padding:12px 44px 12px 12px;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+    }
+    .field input:focus{
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    }
+    .icon{
+      position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%);
+      width:28px;
+      height:28px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:rgba(25,118,210,.10);
+      color:#1976d2;
+      font-weight:900;
+      user-select:none;
+    }
+
+    .row2{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .link-muted{
+      color:#64748b;
+      font-weight:700;
+      text-decoration:none;
+    }
+    .link-muted:hover{ text-decoration:underline; }
+
+    #loginBtn{
+      width:100%;
+      margin-top:14px;
+      padding:12px 14px;
+      border:0;
+      border-radius:12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color:#fff;
+      font-weight:800;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(2,8,23,.10);
+    }
+    #loginBtn:disabled{ opacity:.7; cursor:not-allowed; }
+
+    .msg{
+      margin-top:10px;
+      font-weight:800;
+      color:#64748b;
+    }
+    .ok{ color:#16a34a; }
+    .err{ color:#dc2626; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="navbar-inner">
+      <div class="logo">Academic Platform</div>
+      <div class="nav-links">
+        <a class="btn" href="home.html">الرئيسية</a>
+        <a class="btn" href="questions.html">الأسئلة</a>
+        <a class="btn btn-primary" href="signup.html">إنشاء حساب</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <h2>تسجيل الدخول</h2>
+        <p>ادخل بياناتك للوصول إلى حسابك</p>
+      </div>
+
+      <label>البريد الإلكتروني</label>
+      <div class="field">
+        <span class="icon">✉</span>
+        <input id="email" type="email" placeholder="example@mail.com" autocomplete="email" required>
+      </div>
+
+      <label style="margin-top:10px;">كلمة المرور</label>
+      <div class="field">
+        <span class="icon">🔒</span>
+        <input id="password" type="password" placeholder="********" autocomplete="current-password" required>
+      </div>
+
+      <div class="row2">
+        <a class="link-muted" href="signup.html">ما عندك حساب؟ إنشاء حساب</a>
+      </div>
+
+      <button id="loginBtn">دخول</button>
+      <p id="msg" class="msg"></p>
+
+      <p class="small" style="margin-top:12px; color:#94a3b8; text-align:center;">
+        بالاستمرار أنت توافق على سياسة الاستخدام.
+      </p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

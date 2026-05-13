@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الملف الشخصي | Academic Platform</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1257a6;
+  --bg:#f4f8ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  font-family:Tahoma, Arial, sans-serif;
+  color:var(--text);
+}
+
+/* PAGE */
+.wrap{
+  max-width:1100px;
+  margin:30px auto 50px;
+  padding:0 20px;
+}
+
+.profile-hero{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(229,231,235,.9);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+
+.profile-main{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.avatar{
+  width:78px;
+  height:78px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#eef7ff,#f8fbff);
+  border:1px solid #dbeafe;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 18px rgba(25,118,210,.08);
+  flex-shrink:0;
+}
+
+.avatar svg{
+  width:34px;
+  height:34px;
+  fill:#1976d2;
+}
+
+.profile-info h1{
+  margin:0 0 6px;
+  font-size:32px;
+}
+
+.profile-info p{
+  margin:0;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.btn{
+  padding:9px 15px;
+  border-radius:10px;
+  border:1px solid #1976d2;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+  transition:.2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#fff;
+  color:#1976d2;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.btn-primary{
+  background:#1976d2;
+  color:#fff;
+}
+
+.btn-outline{
+  background:#fff;
+  color:#1976d2;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-bottom:24px;
+}
+
+.stat-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.stat-icon{
+  width:60px;
+  height:60px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#eef7ff,#f8fbff);
+  border:1px solid #dbeafe;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 18px rgba(25,118,210,.08);
+  flex-shrink:0;
+}
+
+.stat-icon svg{
+  width:28px;
+  height:28px;
+  fill:#1976d2;
+}
+
+.stat-info{
+  flex:1;
+}
+
+.stat-title{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.stat-number{
+  font-size:32px;
+  font-weight:1000;
+  color:#0f172a;
+}
+
+.section{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size:28px;
+}
+
+.section-head p{
+  margin:0;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.questions-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+}
+
+.q-card{
+  background:#fff;
+  border:1px solid #e9eef5;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 18px rgba(0,0,0,.05);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.q-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(25,118,210,.1);
+  color:#1976d2;
+  font-weight:900;
+  font-size:12px;
+  border:1px solid rgba(25,118,210,.16);
+}
+
+.q-meta{
+  color:#64748b;
+  font-size:13px;
+  font-weight:700;
+}
+
+.q-title{
+  margin:0;
+  font-size:22px;
+  line-height:1.5;
+}
+
+.q-desc{
+  margin:0;
+  color:#475569;
+  line-height:1.9;
+  min-height:72px;
+}
+
+.q-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:auto;
+}
+
+.pills{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.pill{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:800;
+  color:#334155;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.pill svg{
+  width:14px;
+  height:14px;
+  fill:#1976d2;
+}
+
+.empty-box{
+  background:#f8fbff;
+  border:1px dashed #cbd5e1;
+  border-radius:16px;
+  padding:24px;
+  text-align:center;
+  color:#64748b;
+  font-weight:800;
+}
+
+.loading{
+  text-align:center;
+  color:#64748b;
+  font-weight:800;
+  padding:20px;
+}
+
+@media (max-width:768px){
+  .profile-info h1{
+    font-size:26px;
+  }
+
+  .section-head h2{
+    font-size:24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR الموحد -->
+<div id="navbar"></div>
+
+<div class="wrap">
+
+  <div class="profile-layout">
+
+  <!-- البروفايل -->
+  <div class="profile-card">
+    <div class="profile-hero">
+      <div class="profile-main">
+
+        <div class="avatar">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+          </svg>
+        </div>
+
+        <div class="profile-info">
+          <h1 id="profileName">جارٍ التحميل...</h1>
+          <p id="profileEmail">...</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- خطة المذاكرة -->
+  <div class="study-plan-card">
+    <div class="study-plan-head">
+
+      <div class="study-plan-text">
+        <div class="badge">AI STUDY PLANNER</div>
+        <h3>خطة مذاكرة ذكية</h3>
+        <p>إنشاء خطة مذاكرة مخصصة بناءً على نشاطك داخل المنصة.</p>
+      </div>
+
+      <button class="study-btn" onclick="loadStudyPlan()">
+        إنشاء الخطة
+      </button>
+
+    </div>
+
+    <div id="studyPlanBox" class="study-plan-result">
+      اضغط على زر إنشاء الخطة لعرض النتيجة.
+    </div>
+
+  </div>
+
+</div>
+    
+   
+
+  </div>
+
+  <div id="studyPlanBox" class="study-plan-result">
+    لم يتم إنشاء خطة بعد.
+  </div>
+</div>
+
+    <div>
+      <a href="questions.html" class="btn btn-outline">عرض الأسئلة</a>
+      <a href="index.html" class="btn btn-primary">إضافة سؤال</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-title">عدد أسئلتي</div>
+        <div class="stat-number" id="questionsCount">0</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-title">عدد اللايكات التي ضغطتها</div>
+        <div class="stat-number" id="likesCount">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div>
+        <h2>أسئلتي السابقة</h2>
+        <p>جميع الأسئلة التي قمت بإضافتها سابقًا</p>
+      </div>
+    </div>
+
+    <div id="myQuestions" class="questions-grid">
+      <div class="loading">جارٍ تحميل البيانات...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:3000/api";
+
+function getUser(){
+  try{
+    return JSON.parse(localStorage.getItem("user"));
+  }catch{
+    return null;
+  }
+}
+
+function escapeHtml(str){
+  return (str || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+async function safeJson(res){
+  const text = await res.text();
+  try{
+    return JSON.parse(text);
+  }catch{
+    return null;
+  }
+}
+
+async function loadProfile(){
+  const user = getUser();
+
+  if(!user || !user.id){
+    location.href = "login.html";
+    return;
+  }
+
+  const res = await fetch(`${API}/profile/${user.id}`);
+  const data = await safeJson(res);
+
+  if(!res.ok || !data){
+    document.getElementById("profileName").textContent = "تعذر تحميل الملف الشخصي";
+    document.getElementById("profileEmail").textContent = "";
+    document.getElementById("myQuestions").innerHTML =
+      `<div class="empty-box">حدث خطأ أثناء تحميل البيانات.</div>`;
+    return;
+  }
+
+  document.getElementById("profileName").textContent = data.user.name || "";
+  document.getElementById("profileEmail").textContent = data.user.email || "";
+  document.getElementById("questionsCount").textContent = data.questions_count || 0;
+  document.getElementById("likesCount").textContent = data.likes_count || 0;
+
+  renderMyQuestions(data.questions || []);
+
+}
+
+function renderMyQuestions(list){
+  const box = document.getElementById("myQuestions");
+
+  if(!list.length){
+    box.innerHTML = `<div class="empty-box">لا توجد لديك أسئلة سابقة حتى الآن.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(q => `
+    <div class="q-card">
+      <div class="q-top">
+        <span class="badge">${escapeHtml(q.subject || "بدون مادة")}</span>
+        <span class="q-meta">#${q.id}</span>
+      </div>
+
+      <h3 class="q-title">${escapeHtml(q.title || "")}</h3>
+
+      <p class="q-desc">${escapeHtml(q.description || "")}</p>
+
+      <div class="q-footer">
+        <div class="pills">
+          <span class="pill">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16v10H5.17L4 15.17V4zm0 14h16v2H4z"/>
+            </svg>
+            ${Number(q.answers_count || 0)} إجابة
+          </span>
+
+          <span class="pill">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            ${Number(q.likes_count || 0)} إعجاب
+          </span>
+        </div>
+
+        <a href="questionsD.html?id=${q.id}" class="btn btn-outline">فتح التفاصيل</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+
+async function loadStudyPlan(){
+  const box = document.getElementById("studyPlanBox");
+
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+  if(!user.id){
+    box.innerHTML = `<p>يجب تسجيل الدخول أولاً</p>`;
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="loading-spinner"></div>
+    <p style="text-align:center;">جارٍ إنشاء الخطة...</p>
+  `;
+
+  try{
+    const res = await fetch(`http://localhost:3000/api/ai/study-plan/${user.id}`);
+    const data = await res.json();
+
+    if(!res.ok){
+      box.innerHTML = `<p>تعذر إنشاء الخطة حالياً</p>`;
+      return;
+    }
+
+   box.innerHTML = `
+  <div class="study-result-head">
+    <div class="badge">نتيجة التحليل</div>
+    <button class="study-btn small" onclick="loadStudyPlan()">إعادة إنشاء الخطة</button>
+  </div>
+
+  <div class="study-plan-output">
+  <div class="plan-content">
+    ${String(data.plan || "لم يتم إنشاء خطة.").replaceAll("\n", "<br>")}
+  </div>
+</div>
+`;
+
+  }catch{
+    box.innerHTML = `<p>حدث خطأ في الاتصال بالخادم</p>`;
+  }
+}
+
+loadProfile();
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

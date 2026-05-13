@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إضافة سؤال | Academic Platform</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1565c0;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --bg:#eef5ff;
+  --card:#ffffff;
+  --shadow:0 18px 40px rgba(15,23,42,.10);
+  --radius:22px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Tahoma, Arial, sans-serif;
+  background:linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  color:var(--text);
+}
+
+/* BUTTONS */
+.btn{
+  padding:9px 15px;
+  border-radius:10px;
+  border:1px solid var(--primary);
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+  background:#fff;
+  color:var(--primary);
+  transition:.2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 18px rgba(0,0,0,.08);
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn-outline{
+  background:#fff;
+  color:var(--primary);
+}
+
+/* PAGE */
+.wrap{
+  max-width:1180px;
+  margin:32px auto;
+  padding:0 20px;
+}
+
+.ask-layout{
+  display:grid;
+  grid-template-columns: 1.1fr 1.6fr;
+  gap:22px;
+  align-items:start;
+}
+
+.info-panel,
+.form-panel{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(229,231,235,.95);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* RIGHT PANEL */
+.form-panel{
+  padding:26px;
+}
+
+/* LEFT PANEL */
+.info-panel{
+  padding:26px;
+  position:sticky;
+  top:24px;
+}
+
+.top-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.page-head{
+  margin-bottom:18px;
+}
+
+.page-head h1{
+  margin:0 0 10px;
+  font-size:42px;
+  line-height:1.25;
+  font-weight:1000;
+}
+
+.page-head p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:15px;
+  font-weight:700;
+}
+
+.tip-box{
+  background:linear-gradient(135deg,#eef7ff,#f8fbff);
+  border:1px solid #dbeafe;
+  border-radius:18px;
+  padding:16px;
+  margin-top:20px;
+}
+
+.tip-box h3{
+  margin:0 0 10px;
+  font-size:18px;
+  color:#0f172a;
+}
+
+.tip-box ul{
+  margin:0;
+  padding-right:18px;
+  color:var(--muted);
+  line-height:2;
+  font-weight:700;
+}
+
+.mini-stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+
+.mini-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+}
+
+.mini-card .mini-title{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.mini-card .mini-value{
+  font-size:24px;
+  font-weight:1000;
+  color:var(--primary);
+}
+
+/* FORM */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.field.full{
+  grid-column:1 / -1;
+}
+
+label{
+  font-weight:800;
+  font-size:15px;
+  color:#1e293b;
+}
+
+input,
+textarea{
+  width:100%;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  font-family:inherit;
+  font-size:15px;
+  background:#fff;
+  color:var(--text);
+  transition:.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#94a3b8;
+}
+
+input:focus,
+textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(25,118,210,.10);
+}
+
+textarea{
+  resize:vertical;
+  min-height:170px;
+}
+
+.submit-wrap{
+  margin-top:16px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+button[type="submit"]{
+  padding:14px 22px;
+  min-width:200px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s ease;
+  box-shadow:0 12px 24px rgba(25,118,210,.18);
+}
+
+button[type="submit"]:hover{
+  transform:translateY(-1px);
+  filter:brightness(.98);
+}
+
+.msg{
+  margin-top:12px;
+  font-weight:800;
+  min-height:24px;
+}
+.msg.ok{ color:#16a34a; }
+.msg.err{ color:#dc2626; }
+
+/* AI CHAT */
+.ai-chat{
+  margin-top:20px;
+  background:linear-gradient(180deg,#f8fbff,#f2f9ff);
+  border:1px solid #dbeafe;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.05);
+}
+
+.ai-chat-head{
+  padding:12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#fff;
+  border-bottom:1px solid #e8eef7;
+  flex-wrap:wrap;
+}
+
+.ai-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  color:#0f172a;
+  background:#f8fafc;
+  border:1px solid #e5e7eb;
+  border-radius:999px;
+  padding:7px 12px;
+}
+
+.ai-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#22c55e;
+  display:inline-block;
+  box-shadow:0 0 0 4px rgba(34,197,94,.14);
+}
+
+.ai-meta{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+}
+
+.ai-chat-body{
+  padding:16px 14px;
+}
+
+.ai-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.ai-avatar{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#1976d2,#60a5fa);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:900;
+  flex:0 0 auto;
+  box-shadow:0 10px 16px rgba(25,118,210,.18);
+}
+
+.ai-bubble{
+  flex:1;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  padding:14px;
+}
+
+.ai-text{
+  color:#1e293b;
+  line-height:2;
+  font-size:15px;
+  white-space:pre-wrap;
+}
+
+.ai-typing{
+  color:#1976d2;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.ai-dots{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+
+.ai-dots span{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#93c5fd;
+  display:inline-block;
+  animation:blink 1.2s infinite ease-in-out;
+}
+
+.ai-dots span:nth-child(2){ animation-delay:.2s; }
+.ai-dots span:nth-child(3){ animation-delay:.4s; }
+
+@keyframes blink{
+  0%, 80%, 100%{ opacity:.35; transform:scale(.9); }
+  40%{ opacity:1; transform:scale(1); }
+}
+
+/* MOBILE */
+@media (max-width:980px){
+  .ask-layout{
+    grid-template-columns:1fr;
+  }
+
+  .info-panel{
+    position:static;
+  }
+
+  .page-head h1{
+    font-size:34px;
+  }
+}
+
+@media (max-width:640px){
+  .wrap{
+    margin:20px auto;
+    padding:0 14px;
+  }
+
+  .form-panel,
+  .info-panel{
+    padding:18px;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .top-actions{
+    justify-content:center;
+  }
+
+  .top-actions .btn{
+    flex:1 1 140px;
+  }
+
+  button[type="submit"]{
+    width:100%;
+    min-width:0;
+  }
+
+  .page-head h1{
+    font-size:30px;
+  }
+
+  .mini-stats{
+    grid-template-columns:1fr 1fr;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR الموحد -->
+<div id="navbar"></div>
+
+<div class="wrap">
+  <div class="ask-layout">
+
+    <!-- LEFT INFO -->
+    <div class="info-panel">
+      <div class="top-actions">
+        <a href="home.html" class="btn btn-outline">الرئيسية</a>
+        <a href="questions.html" class="btn btn-outline">عرض الأسئلة</a>
+      </div>
+
+      <div class="page-head">
+        <h1>اسأل سؤالك</h1>
+        <p>
+          اكتب سؤالك الأكاديمي بشكل مرتب وواضح حتى تحصل على إجابة أفضل من المستخدمين أو من الذكاء الاصطناعي.
+        </p>
+      </div>
+
+      <div class="tip-box">
+        <h3>نصائح لكتابة سؤال ممتاز</h3>
+        <ul>
+          <li>اكتب عنوانًا مختصرًا وواضحًا.</li>
+          <li>حدد المادة أو التخصص.</li>
+          <li>اشرح المشكلة أو المطلوب بالتفصيل.</li>
+          <li>اذكر أي مثال أو رقم أو معادلة إن وجدت.</li>
+        </ul>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-card">
+          <div class="mini-title">وضوح السؤال</div>
+          <div class="mini-value">100%</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">أفضل نتيجة</div>
+          <div class="mini-value">سريع</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="form-panel">
+      <form id="questionForm">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="subject">المادة</label>
+            <input id="subject" type="text" placeholder="مثال: برمجة / رياضيات">
+          </div>
+
+          <div class="field full">
+            <label for="title">عنوان السؤال</label>
+            <input id="title" type="text" placeholder="اكتب عنوان واضح" required>
+          </div>
+
+          <div class="field full">
+            <label for="description">تفاصيل السؤال</label>
+            <textarea id="description" rows="6" placeholder="اشرح سؤالك بالتفصيل" required></textarea>
+          </div>
+
+        </div>
+
+        <div class="submit-wrap">
+          <button id="sendQuestionBtn" type="submit">إرسال السؤال</button>
+        </div>
+
+        <p id="msg" class="msg"></p>
+
+        <!-- AI Chat -->
+        <div id="aiChat" class="ai-chat" style="display:none;">
+          <div class="ai-chat-head">
+            <div class="ai-chip">
+              <span class="ai-dot"></span>
+              <span>AI</span>
+            </div>
+            <div class="ai-meta" id="aiMeta"></div>
+          </div>
+
+          <div class="ai-chat-body">
+            <div class="ai-row">
+              <div class="ai-avatar">AI</div>
+
+              <div class="ai-bubble">
+                <div id="aiTyping" style="display:none;">
+                  <div class="ai-typing">AI يكتب إجابة ذكية...</div>
+                  <div class="ai-dots"><span></span><span></span><span></span></div>
+                </div>
+
+                <div id="aiAnswer" class="ai-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="navbar.js"></script>
+
+</body>
+</html>

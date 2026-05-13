@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عرض الأسئلة | Academic Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* PAGE WRAP */
+.wrap{
+  max-width:1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+.page-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.page-title h1{
+  margin:0;
+  font-size:26px;
+}
+.muted{
+  color:#64748b;
+}
+
+/* SEARCH */
+.search-card{
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  padding:14px;
+  margin-bottom:18px;
+}
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:10px 12px;
+}
+.search-icon{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:rgba(25,118,210,.10);
+  color:#1976d2;
+  font-weight:900;
+}
+.search-box input{
+  border:none;
+  outline:none;
+  width:100%;
+  font-size:16px;
+  font-family:inherit;
+  background:transparent;
+}
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+select{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:10px 12px;
+  outline:none;
+  font-family:inherit;
+  background:#fff;
+}
+
+/* LIST */
+.list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+}
+
+.q-card{
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  border:1px solid #eef2f7;
+  position:relative;
+  overflow:hidden;
+}
+.q-card:hover{
+  transform: translateY(-2px);
+  box-shadow:0 14px 30px rgba(0,0,0,.10);
+}
+.q-meta{
+  font-size:13px;
+  color:#64748b;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(25,118,210,.10);
+  color:#1976d2;
+  font-weight:900;
+  font-size:12px;
+  border:1px solid rgba(25,118,210,.18);
+}
+
+/* answers badge modern */
+.ans-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#f8fafc;
+  border:1px solid #e5e7eb;
+  color:#0f172a;
+  font-weight:900;
+  font-size:12px;
+}
+.ans-dot{
+  width:8px; height:8px; border-radius:50%;
+  background:#22c55e;
+  display:inline-block;
+  box-shadow:0 0 0 4px rgba(34,197,94,.12);
+}
+
+.q-title{
+  margin:12px 0 8px;
+  font-size:18px;
+  color:#0f172a;
+}
+.q-desc{
+  margin:0;
+  color:#475569;
+  line-height:1.8;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* Like Pill */
+.like-row{
+  margin-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.like-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#dfe5ec;
+  border:1px solid #87d6f0;
+  cursor:pointer;
+  font-weight:800;
+  color:#000000;
+}
+
+.like-pill svg{
+  fill:#1976d2;
+  flex-shrink:0;
+}
+
+.like-pill.liked{
+  background:#2e8be8;
+  color:#eeeeee;
+  border-color:#7fe6e8;
+}
+
+.like-pill.liked svg{
+  fill:#2651dc;
+}
+.like-count{
+  font-weight:1000;
+  font-size:16px;
+  color:#0f172a;
+  min-width:20px;
+  text-align:center;
+}
+
+
+/* count animation */
+.bump{
+  animation:bump .35s ease;
+}
+@keyframes bump{
+  0%{ transform:scale(1); }
+  40%{ transform:scale(1.25); }
+  100%{ transform:scale(1); }
+}
+
+.empty{
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  color:#64748b;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:18px;
+  background:#0f172a;
+  color:#fff;
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:800;
+  opacity:0;
+  transform: translateY(8px);
+  transition: .2s ease;
+  z-index:9999;
+}
+.toast.show{
+  opacity:1;
+  transform: translateY(0);
+}
+</style>
+
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAVBAR الموحد -->
+<div id="navbar"></div>
+
+<div class="wrap">
+
+  <div class="page-title">
+    <div>
+      <h1>عرض الأسئلة</h1>
+      <div class="muted">ابحث بسرعة حسب العنوان/الوصف/المادة</div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="home.html" class="btn btn-outline">الرئيسية</a>
+      <a href="index.html" class="btn btn-primary">➕ إضافة سؤال</a>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-card">
+    <div class="search-box">
+      <div class="search-icon">⌕</div>
+      <input id="searchInput" placeholder="ابحث عن سؤال (مثال: حساب التفاضل، مشروع قواعد البيانات...)">
+    </div>
+
+    <div class="filters">
+      <select id="subjectFilter">
+        <option value="">كل المواد</option>
+      </select>
+
+      <select id="sortBy">
+        <option value="new">الأحدث</option>
+        <option value="old">الأقدم</option>
+        <option value="top">Top Questions (الأكثر لايك)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div id="questions" class="list"></div>
+
+  <div id="empty" class="empty" style="display:none;">
+    لا توجد نتائج مطابقة للبحث.
+  </div>
+
+</div>
+
+<script>
+function getUser(){
+  try { return JSON.parse(localStorage.getItem("user")); }
+  catch { return null; }
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1600);
+}
+
+const container = document.getElementById("questions");
+const emptyEl = document.getElementById("empty");
+const searchInput = document.getElementById("searchInput");
+const subjectFilter = document.getElementById("subjectFilter");
+const sortBy = document.getElementById("sortBy");
+// ✅ جلب التصنيف من الرابط
+const params = new URLSearchParams(window.location.search);
+const subjectFromURL = params.get("subject");
+
+if(subjectFromURL){
+  subjectFilter.value = subjectFromURL;
+}
+let all = [];
+
+function escapeHtml(str){
+  return (str || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+function fmtDate(d){
+  try { return new Date(d).toLocaleString(); }
+  catch { return ""; }
+}
+
+function uniqueSubjects(list){
+  const set = new Set();
+  list.forEach(q => set.add((q.subject || "").trim()));
+  return Array.from(set).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
+}
+
+function buildSubjectFilter(){
+  const subjects = uniqueSubjects(all);
+  subjectFilter.innerHTML = '<option value="">كل المواد</option>';
+  subjects.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = s;
+    subjectFilter.appendChild(opt);
+  });
+}
+
+function applyFilters(){
+  const text = (searchInput.value || "").trim().toLowerCase();
+  const subj = subjectFilter.value;
+
+  let list = all.filter(q => {
+    const title = (q.title || "").toLowerCase();
+    const desc  = (q.description || "").toLowerCase();
+    const subject = (q.subject || "");
+    const matchText = !text || title.includes(text) || desc.includes(text) || subject.toLowerCase().includes(text);
+    const matchSubj = !subj || subject === subj;
+    return matchText && matchSubj;
+  });
+
+  const mode = sortBy.value;
+
+  if (mode === "old") {
+    list.sort((a,b) => a.id - b.id);
+  } else if (mode === "top") {
+    list.sort((a,b) => (Number(b.likes_count)||0) - (Number(a.likes_count)||0) || (b.id - a.id));
+  } else {
+    list.sort((a,b) => b.id - a.id);
+  }
+
+  render(list);
+}
+
+function render(list){
+  container.innerHTML = "";
+  emptyEl.style.display = list.length ? "none" : "block";
+
+  list.forEach(q => {
+    const div = document.createElement("div");
+    div.className = "q-card";
+    div.dataset.qid = q.id;
+
+    const liked = Number(q.liked_by_me||0) === 1;
+
+    div.innerHTML = `
+      <div class="q-meta">
+        <span class="badge">${escapeHtml(q.subject || "بدون مادة")}</span>
+
+        <span class="ans-badge" title="عدد الإجابات">
+          <span class="ans-dot"></span>
+          ${Number(q.answers_count) || 0} إجابة
+        </span>
+
+        <span>#${q.id} • ${fmtDate(q.created_at)}</span>
+      </div>
+
+      <div class="q-title">${escapeHtml(q.title)}</div>
+
+      <p class="q-desc">${escapeHtml(q.description)}</p>
+
+      <div class="like-row">
+        <div class="muted" style="font-weight:900;">اضغط لفتح التفاصيل</div>
+
+        <div class="like-pill ${liked ? "liked" : ""}" data-like="${q.id}">
+  <svg viewBox="0 0 24 24" width="16" height="16">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </svg>
+  <span class="like-count" id="lc-${q.id}">${Number(q.likes_count || 0)}</span>
+  <span class="like-label">إعجاب</span>
+</div>
+    `;
+
+    const likeBtn = div.querySelector(`[data-like="${q.id}"]`);
+    likeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleLike(q.id);
+    });
+
+    div.addEventListener("click", (e) => {
+      const isLike = e.target.closest("[data-like]");
+      if (isLike) return;
+      window.location.href = `questionsD.html?id=${q.id}`;
+    });
+
+    container.appendChild(div);
+  });
+}
+
+async function toggleLike(questionId){
+  const user = getUser();
+  if(!user || !user.id){
+    toast("سجّل دخول أولاً عشان تسوي لايك");
+    location.href = "login.html";
+    return;
+  }
+
+  const btn = document.querySelector(`[data-like="${questionId}"]`);
+  const countEl = document.getElementById(`lc-${questionId}`);
+  if(!btn || !countEl) return;
+
+  const wasLiked = btn.classList.contains("liked");
+  const current = Number(countEl.textContent || 0);
+
+  btn.classList.toggle("liked", !wasLiked);
+  countEl.textContent = String(wasLiked ? Math.max(0, current - 1) : current + 1);
+  countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
+
+  try{
+    const res = await fetch(`http://localhost:3000/api/questions/${questionId}/like`,{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ user_id: user.id })
+    });
+
+    const data = await res.json().catch(() => null);
+    if(!res.ok || !data){
+      throw new Error((data && data.error) ? data.error : "فشل اللايك");
+    }
+
+    btn.classList.toggle("liked", !!data.liked);
+    if (typeof data.likes_count === "number") {
+      countEl.textContent = String(data.likes_count);
+    }
+    countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
+
+  }catch(err){
+    btn.classList.toggle("liked", wasLiked);
+    countEl.textContent = String(current);
+    countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
+    toast(err.message || "فشل اللايك");
+  }
+}
+
+async function load(){
+  container.innerHTML = '<div class="empty">جارٍ تحميل الأسئلة...</div>';
+
+  const user = getUser();
+  const viewer = user && user.id ? `?user_id=${encodeURIComponent(user.id)}` : "";
+
+  const res = await fetch(`http://localhost:3000/api/questions${viewer}`);
+  const data = await res.json().catch(()=>null);
+
+  if(!res.ok || !Array.isArray(data)){
+    container.innerHTML = '<div class="empty">تعذر تحميل الأسئلة.</div>';
+    return;
+  }
+
+  all = data;
+  buildSubjectFilter();
+  if(subjectFromURL){
+  subjectFilter.value = subjectFromURL;
+}
+  applyFilters();
+}
+
+searchInput.addEventListener("input", applyFilters);
+subjectFilter.addEventListener("change", applyFilters);
+sortBy.addEventListener("change", applyFilters);
+
+load();
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

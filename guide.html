@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإرشادات | Academic Platform</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1257a6;
+  --accent:#7c3aed;
+  --accent-light:#a78bfa;
+  --bg:#f4f8ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+  --hero-shadow:0 18px 40px rgba(124,58,237,.14);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top right, rgba(124,58,237,.10), transparent 26%),
+    radial-gradient(circle at top left, rgba(25,118,210,.10), transparent 24%),
+    linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  font-family:Tahoma, Arial, sans-serif;
+  color:var(--text);
+}
+
+.wrap{
+  max-width:1100px;
+  margin:30px auto 50px;
+  padding:0 20px;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffffff 0%, #f8f6ff 45%, #eef6ff 100%);
+  border:1px solid rgba(167,139,250,.20);
+  border-radius:28px;
+  box-shadow:var(--hero-shadow);
+  padding:34px 30px;
+  margin-bottom:25px;
+  transition:.28s ease;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:auto auto -60px -60px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(124,58,237,.10), transparent 68%);
+  pointer-events:none;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  top:-70px;
+  left:-70px;
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(25,118,210,.10), transparent 70%);
+  pointer-events:none;
+}
+
+.hero:hover{
+  transform:translateY(-4px);
+  box-shadow:0 24px 50px rgba(124,58,237,.18);
+}
+
+.hero-head{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:12px;
+}
+
+.hero-icon{
+  width:68px;
+  height:68px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#7c3aed 0%, #1976d2 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 14px 30px rgba(25,118,210,.22);
+  flex:0 0 auto;
+  transition:.25s ease;
+}
+
+.hero:hover .hero-icon{
+  transform:rotate(-6deg) scale(1.04);
+}
+
+.hero-icon svg{
+  width:30px;
+  height:30px;
+  fill:#fff;
+}
+
+.hero h1{
+  margin:0;
+  font-size:38px;
+  font-weight:1000;
+  color:#111827;
+  letter-spacing:-.5px;
+}
+
+.hero .sub{
+  color:#6d5bd0;
+  font-size:14px;
+  font-weight:800;
+  margin-top:6px;
+  letter-spacing:.2px;
+}
+
+.hero p{
+  position:relative;
+  z-index:1;
+  color:#5b6474;
+  line-height:1.95;
+  margin:16px 0 0;
+  font-size:16px;
+  max-width:780px;
+}
+
+.actions{
+  position:relative;
+  z-index:1;
+  margin-top:18px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid #d7def0;
+  text-decoration:none;
+  font-weight:800;
+  color:#1976d2;
+  background:#fff;
+  transition:.22s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 6px 14px rgba(15,23,42,.04);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(15,23,42,.08);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#1976d2 0%, #1257a6 100%);
+  border-color:#1976d2;
+  color:#fff;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:22px;
+  transition:.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#7c3aed,#1976d2);
+  opacity:.95;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.01);
+  box-shadow:0 18px 35px rgba(15,23,42,.12);
+  border-color:#dbeafe;
+}
+
+.card-icon{
+  width:64px;
+  height:64px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#eef7ff,#f8fbff);
+  border:1px solid #dbeafe;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:16px;
+  box-shadow:0 8px 18px rgba(25,118,210,.08);
+  transition:.22s ease;
+}
+
+.card:hover .card-icon{
+  transform:scale(1.06);
+  box-shadow:0 12px 24px rgba(25,118,210,.14);
+}
+
+.card-icon svg{
+  width:30px;
+  height:30px;
+  fill:#1976d2;
+}
+
+.card h3{
+  margin:0 0 10px;
+  font-size:22px;
+  line-height:1.5;
+}
+
+.card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.95;
+  font-size:15px;
+}
+
+/* NOTE BOX */
+.note-box{
+  margin-top:26px;
+  background:linear-gradient(135deg,#eef8ff,#f4f7ff);
+  border:1px solid #dbeafe;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:24px;
+  transition:.22s ease;
+}
+
+.note-box:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 32px rgba(15,23,42,.10);
+}
+
+.note-box h3{
+  margin:0 0 12px;
+  font-size:28px;
+}
+
+.note-box ul{
+  margin:0;
+  padding-right:20px;
+  color:var(--muted);
+  line-height:2;
+  font-weight:700;
+}
+
+.note-box li{
+  margin-bottom:4px;
+}
+
+.footer{
+  margin-top:28px;
+  text-align:center;
+  color:#64748b;
+  padding:20px;
+}
+
+@media (max-width:768px){
+  .hero{
+    padding:24px 18px;
+  }
+
+  .hero-head{
+    align-items:flex-start;
+    gap:14px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .wrap{
+    padding:0 14px;
+  }
+
+  .hero-icon{
+    width:58px;
+    height:58px;
+    border-radius:18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-head">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5l-4 2v-2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4V4a2 2 0 0 1 2-2zm-3 8h6v2H9v-2zm0 4h4v2H9v-2z"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>الإرشادات</h1>
+        <div class="sub">Platform Guide</div>
+      </div>
+    </div>
+
+    <p>
+      توضّح هذه الصفحة طريقة استخدام منصة الاستشارات الأكاديمية الذكية خطوة بخطوة،
+      حتى يتمكن المستخدم من التسجيل، إضافة الأسئلة، تصفحها، التفاعل معها،
+      والاستفادة من مزايا الذكاء الاصطناعي داخل المنصة بسهولة.
+    </p>
+
+    <div class="actions">
+      <a href="home.html" class="btn">الرئيسية</a>
+      <a href="questions.html" class="btn btn-primary">عرض الأسئلة</a>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+        </svg>
+      </div>
+      <h3>(1) تسجيل الدخول</h3>
+      <p>
+        إذا كان لديك حساب مسبقًا، يمكنك تسجيل الدخول من صفحة الدخول،
+        وإذا لم يكن لديك حساب يمكنك إنشاء حساب جديد بسهولة.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm18-11.5a1.003 1.003 0 0 0 0-1.42l-1.34-1.34a1.003 1.003 0 0 0-1.42 0l-1.13 1.13 3.75 3.75L21 5.75z"/>
+        </svg>
+      </div>
+      <h3>(2) إضافة سؤال</h3>
+      <p>
+        من صفحة "إضافة سؤال" قم بكتابة المادة، عنوان السؤال، ثم تفاصيل السؤال بشكل واضح
+        حتى تحصل على إجابة أدق وأفضل.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/>
+        </svg>
+      </div>
+      <h3>(3) عرض الأسئلة</h3>
+      <p>
+        يمكنك تصفح جميع الأسئلة من صفحة "عرض الأسئلة"، واستخدام البحث أو الفرز
+        للوصول إلى السؤال المطلوب بسرعة.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h3>(4) التفاعل</h3>
+      <p>
+        يمكنك الضغط على الإعجاب لأي سؤال، حيث يتم ربط اللايك بالمستخدم الحالي
+        داخل قاعدة البيانات بطريقة منظمة.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4h16v10H5.17L4 15.17V4zm0 14h16v2H4z"/>
+        </svg>
+      </div>
+      <h3>(5) الإجابات</h3>
+      <p>
+        عند فتح تفاصيل السؤال، يمكنك مشاهدة الإجابات الموجودة،
+        وإضافة إجابة جديدة إذا كنت مسجل دخول.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+        </svg>
+      </div>
+      <h3>(6) الذكاء الاصطناعي</h3>
+      <p>
+        بعض الأسئلة يمكن أن تحصل فيها على إجابة أولية من الذكاء الاصطناعي،
+        لمساعدة الطالب على الفهم السريع.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h11l5 5V5c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </div>
+      <h3>(7) التواصل</h3>
+      <p>
+        يتوفر زر واتساب في الصفحة الرئيسية للتواصل السريع والدعم المباشر
+        عند الحاجة.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zM3 21h8v-6H3v6zm10-18v10h8V3h-8z"/>
+        </svg>
+      </div>
+      <h3>(8) تحليل التصنيفات</h3>
+      <p>
+        يمكنك الدخول إلى صفحة "تحليل التصنيفات" لمعرفة أكثر المواد نشاطًا،
+        وعدد التصنيفات، وأكثر التصنيفات استخدامًا داخل المنصة.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="note-box">
+    <h3>ملاحظات مهمة</h3>
+    <ul>
+      <li>احرص على كتابة السؤال بلغة واضحة ومختصرة.</li>
+      <li>كلما كان العنوان أوضح كانت الإجابة أفضل.</li>
+      <li>اللايكات مرتبطة بالمستخدمين ولا يمكن تكرارها لنفس السؤال بسهولة.</li>
+      <li>زر الإرشادات موجود لتسهيل استخدام الموقع للمستخدمين الجدد.</li>
+      <li>صفحة تحليل التصنيفات تساعدك على فهم نشاط المنصة بشكل أسرع.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ©️ 2026 Academic Platform
+  </div>
+
+</div>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

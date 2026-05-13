@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الأدمن | Academic Platform</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .wrap{
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .title-box h1{
+      margin:0 0 6px;
+      font-size:28px;
+    }
+
+    .muted{
+      color:#64748b;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid #1976d2;
+      background:#fff;
+      color:#1976d2;
+      text-decoration:none;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:#1976d2;
+      color:#fff;
+    }
+
+    .btn-danger{
+      background:#ef4444;
+      color:#fff;
+      border-color:#ef4444;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+      margin-bottom:20px;
+    }
+
+    .stat-card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .stat-label{
+      color:#64748b;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .stat-value{
+      font-size:30px;
+      font-weight:1000;
+      color:#0f172a;
+    }
+
+    .panel{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:16px;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+      padding:18px;
+      margin-bottom:18px;
+    }
+
+    .panel h2{
+      margin:0 0 14px;
+      font-size:22px;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      border-radius:14px;
+      border:1px solid #eef2f7;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1000px;
+      background:#fff;
+    }
+
+    th, td{
+      padding:12px 10px;
+      border-bottom:1px solid #eef2f7;
+      text-align:right;
+      vertical-align:top;
+      font-size:14px;
+    }
+
+    th{
+      background:#f8fafc;
+      color:#0f172a;
+      font-weight:900;
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+
+    tr:hover td{
+      background:#fcfdff;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f8fafc;
+      border:1px solid #e5e7eb;
+      font-weight:800;
+      font-size:12px;
+      color:#0f172a;
+    }
+
+    .ok-pill{
+      background:rgba(34,197,94,.10);
+      border-color:rgba(34,197,94,.22);
+      color:#15803d;
+    }
+
+    .no-pill{
+      background:rgba(148,163,184,.10);
+      border-color:rgba(148,163,184,.22);
+      color:#475569;
+    }
+
+    .small{
+      color:#64748b;
+      font-size:13px;
+    }
+
+    .danger-btn{
+      border:none;
+      background:#ef4444;
+      color:#fff;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    .danger-btn:hover{
+      filter:brightness(.96);
+    }
+
+    .danger-btn:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+    }
+
+    .error-box{
+      margin-top:12px;
+      margin-bottom:12px;
+      padding:12px 14px;
+      border-radius:12px;
+      background:rgba(239,68,68,.08);
+      color:#b91c1c;
+      border:1px solid rgba(239,68,68,.18);
+      font-weight:700;
+      display:none;
+    }
+
+    .loading{
+      padding:16px;
+      color:#64748b;
+      font-weight:700;
+    }
+
+    .empty{
+      padding:16px;
+      color:#64748b;
+      font-weight:700;
+    }
+
+    .protected-text{
+      color:#94a3b8;
+      font-weight:800;
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="title-box">
+        <h1>لوحة الأدمن</h1>
+        <div class="muted">إدارة المستخدمين والأسئلة والإحصائيات</div>
+      </div>
+
+      <div class="actions">
+        <a href="home.html" class="btn">الرئيسية</a>
+        <a href="questions.html" class="btn">عرض الأسئلة</a>
+        <a href="index.html" class="btn btn-primary">إضافة سؤال</a>
+        <button class="btn btn-danger" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">عدد المستخدمين</div>
+        <div class="stat-value" id="usersTotal">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">عدد الأسئلة</div>
+        <div class="stat-value" id="questionsTotal">0</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>المستخدمين</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>الاسم</th>
+              <th>الإيميل</th>
+              <th>Admin</th>
+              <th>عدد الأسئلة</th>
+              <th>عدد اللايكات</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody">
+            <tr><td colspan="7" class="loading">جارٍ تحميل المستخدمين...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>الأسئلة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم السؤال</th>
+              <th>رقم المستخدم</th>
+              <th>اسم المستخدم</th>
+              <th>المادة</th>
+              <th>العنوان</th>
+              <th>عدد الإجابات</th>
+              <th>عدد اللايكات</th>
+              <th>التاريخ</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="questionsBody">
+            <tr><td colspan="9" class="loading">جارٍ تحميل الأسئلة...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API = "http://localhost:3000/api";
+
+    function getUser(){
+      try{
+        return JSON.parse(localStorage.getItem("user"));
+      }catch{
+        return null;
+      }
+    }
+
+    function logout(){
+      localStorage.removeItem("user");
+      location.href = "login.html";
+    }
+
+    function escapeHtml(str){
+      return (str || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    async function safeJson(res){
+      const text = await res.text();
+      try { return JSON.parse(text); }
+      catch { return null; }
+    }
+
+    function showError(msg){
+      const box = document.getElementById("errorBox");
+      box.style.display = "block";
+      box.textContent = msg;
+    }
+
+    function hideError(){
+      const box = document.getElementById("errorBox");
+      box.style.display = "none";
+      box.textContent = "";
+    }
+
+    async function loadAdminStats(){
+      const user = getUser();
+
+      if(!user || !user.id){
+        location.href = "login.html";
+        return;
+      }
+
+      hideError();
+
+      const res = await fetch(`${API}/admin/stats?admin_id=${user.id}`);
+      const data = await safeJson(res);
+
+      if(!res.ok || !data){
+        showError((data && data.error) ? data.error : "تعذر تحميل لوحة الأدمن");
+        document.getElementById("usersBody").innerHTML =
+          '<tr><td colspan="7" class="empty">تعذر تحميل المستخدمين.</td></tr>';
+        document.getElementById("questionsBody").innerHTML =
+          '<tr><td colspan="9" class="empty">تعذر تحميل الأسئلة.</td></tr>';
+        return;
+      }
+
+      document.getElementById("usersTotal").textContent = data.users_total || 0;
+      document.getElementById("questionsTotal").textContent = data.questions_total || 0;
+
+      renderUsers(data.users || []);
+      await loadAdminQuestions(user.id);
+    }
+
+    function renderUsers(users){
+      const body = document.getElementById("usersBody");
+      const currentUser = getUser();
+
+      if(!users.length){
+        body.innerHTML = '<tr><td colspan="7" class="empty">لا يوجد مستخدمون.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = users.map(u => {
+        const isAdmin = Number(u.is_admin) === 1;
+        const isMe = currentUser && Number(currentUser.id) === Number(u.id);
+
+        return `
+          <tr>
+            <td>${u.id}</td>
+            <td>${escapeHtml(u.name)}</td>
+            <td>${escapeHtml(u.email)}</td>
+            <td>
+              ${
+                isAdmin
+                  ? '<span class="pill ok-pill">نعم</span>'
+                  : '<span class="pill no-pill">لا</span>'
+              }
+            </td>
+            <td>${u.questions_count || 0}</td>
+            <td>${u.likes_count || 0}</td>
+            <td>
+              ${
+                isAdmin
+                  ? '<span class="protected-text">محمي</span>'
+                  : isMe
+                    ? '<span class="protected-text">أنت</span>'
+                    : `<button class="danger-btn" onclick="deleteUser(${u.id})">حذف</button>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadAdminQuestions(adminId){
+      const res = await fetch(`${API}/admin/questions?admin_id=${adminId}`);
+      const data = await safeJson(res);
+
+      if(!res.ok || !Array.isArray(data)){
+        document.getElementById("questionsBody").innerHTML =
+          '<tr><td colspan="9" class="empty">تعذر تحميل الأسئلة.</td></tr>';
+        return;
+      }
+
+      renderQuestions(data);
+    }
+
+    function renderQuestions(questions){
+      const body = document.getElementById("questionsBody");
+
+      if(!questions.length){
+        body.innerHTML = '<tr><td colspan="9" class="empty">لا توجد أسئلة.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = questions.map(q => `
+        <tr>
+          <td>#${q.id}</td>
+          <td>${q.user_id}</td>
+          <td>${escapeHtml(q.user_name)}</td>
+          <td>${escapeHtml(q.subject || "بدون مادة")}</td>
+          <td>${escapeHtml(q.title)}</td>
+          <td>${q.answers_count || 0}</td>
+          <td>${q.likes_count || 0}</td>
+          <td class="small">${new Date(q.created_at).toLocaleString()}</td>
+          <td>
+            <button class="danger-btn" onclick="deleteQuestion(${q.id})">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function deleteQuestion(questionId){
+      const user = getUser();
+      if(!user || !user.id){
+        location.href = "login.html";
+        return;
+      }
+
+      const ok = confirm(`هل أنت متأكد من حذف السؤال رقم ${questionId}؟`);
+      if(!ok) return;
+
+      const res = await fetch(`${API}/admin/questions/${questionId}?admin_id=${user.id}`, {
+        method: "DELETE"
+      });
+
+      const data = await safeJson(res);
+
+      if(!res.ok){
+        showError((data && data.error) ? data.error : "فشل حذف السؤال");
+        return;
+      }
+
+      await loadAdminStats();
+    }
+
+    async function deleteUser(userId){
+      const user = getUser();
+
+      if(!user || !user.id){
+        location.href = "login.html";
+        return;
+      }
+
+      const ok = confirm(`هل أنت متأكد من حذف المستخدم رقم ${userId}؟`);
+      if(!ok) return;
+
+      const res = await fetch(`${API}/admin/users/${userId}?admin_id=${user.id}`, {
+        method: "DELETE"
+      });
+
+      const data = await safeJson(res);
+
+      if(!res.ok){
+        showError((data && data.error) ? data.error : "فشل حذف المستخدم");
+        return;
+      }
+
+      await loadAdminStats();
+    }
+
+    loadAdminStats();
+  </script>
+</body>
+</html>

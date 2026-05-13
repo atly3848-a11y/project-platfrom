@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تفاصيل السؤال | Academic Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1257a6;
+  --bg:#f4f8ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  font-family:Tahoma, Arial, sans-serif;
+  color:var(--text);
+}
+
+.wrap{
+  max-width:1180px;
+  margin:28px auto 40px;
+  padding:0 20px;
+}
+
+.details-layout{
+  display:grid;
+  grid-template-columns:1.05fr 1.6fr;
+  gap:22px;
+  align-items:start;
+}
+
+/* RIGHT PANEL */
+.question-panel,
+.answers-panel{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(229,231,235,.95);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+}
+
+.question-panel{
+  padding:24px;
+  position:sticky;
+  top:24px;
+}
+
+.answers-panel{
+  padding:24px;
+}
+
+/* TOP ACTIONS */
+.top-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.btn-local{
+  padding:9px 15px;
+  border-radius:10px;
+  border:1px solid #1976d2;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+  background:#fff;
+  color:#1976d2;
+  transition:.2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.btn-local:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.btn-local.primary{
+  background:#1976d2;
+  color:#fff;
+}
+
+.question-head{
+  margin-bottom:18px;
+}
+
+.question-meta{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.subject-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(25,118,210,.10);
+  color:#1976d2;
+  font-weight:900;
+  font-size:13px;
+  border:1px solid rgba(25,118,210,.18);
+  margin-bottom:14px;
+}
+
+.question-title{
+  margin:0 0 10px;
+  font-size:34px;
+  line-height:1.35;
+  font-weight:1000;
+  color:#0f172a;
+}
+
+.question-desc{
+  margin:0;
+  color:#334155;
+  line-height:2;
+  font-size:16px;
+}
+
+.question-help{
+  margin-top:20px;
+  background:linear-gradient(135deg,#eef8ff,#f8fbff);
+  border:1px solid #dbeafe;
+  border-radius:18px;
+  padding:16px;
+}
+
+.question-help h3{
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.question-help p{
+  margin:0;
+  color:#64748b;
+  line-height:1.9;
+  font-weight:700;
+}
+
+/* ANSWERS */
+.section-title{
+  margin:0 0 16px;
+  font-size:28px;
+  font-weight:1000;
+}
+
+.answers-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.answer-card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.05);
+}
+
+.answer-meta{
+  color:#64748b;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.answer-text{
+  margin:0;
+  line-height:2;
+  color:#0f172a;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+/* AI ANSWER */
+.ai-wrap{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+}
+
+.ai-circle{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1976d2,#60a5fa);
+  border:1px solid rgba(25,118,210,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 24px rgba(25,118,210,.18);
+  flex:0 0 auto;
+}
+
+.ai-circle svg{
+  width:26px;
+  height:26px;
+  fill:#fff;
+}
+
+.ai-bubble{
+  flex:1;
+  background:linear-gradient(135deg,#f8fbff,#eef7ff);
+  border:1px solid #dbeafe;
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 10px 24px rgba(2,8,23,.06);
+}
+
+.ai-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.ai-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid rgba(25,118,210,.18);
+  color:#1976d2;
+  font-weight:900;
+  font-size:13px;
+}
+
+.ai-badge svg{
+  width:16px;
+  height:16px;
+  fill:#1976d2;
+}
+
+.ai-time{
+  color:#64748b;
+  font-size:13px;
+  font-weight:800;
+}
+
+.ai-text{
+  margin:0;
+  line-height:2;
+  color:#0f172a;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+/* ADD ANSWER */
+.answer-form{
+  margin-top:22px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.04);
+}
+
+.answer-form h3{
+  margin:0 0 12px;
+  font-size:22px;
+}
+
+.answer-form textarea{
+  width:100%;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+  resize:vertical;
+  min-height:140px;
+  transition:.2s ease;
+}
+
+.answer-form textarea:focus{
+  border-color:#1976d2;
+  box-shadow:0 0 0 4px rgba(25,118,210,.10);
+}
+
+.answer-actions{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.send-btn{
+  padding:12px 18px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1976d2,#1257a6);
+  color:#fff;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s ease;
+  box-shadow:0 10px 20px rgba(25,118,210,.18);
+}
+
+.send-btn:hover{
+  transform:translateY(-1px);
+}
+
+.msg{
+  margin-top:10px;
+  min-height:24px;
+  font-weight:800;
+}
+
+.msg.ok{
+  color:#16a34a;
+}
+
+.msg.err{
+  color:#dc2626;
+}
+
+.empty-box{
+  background:#f8fbff;
+  border:1px dashed #cbd5e1;
+  border-radius:16px;
+  padding:20px;
+  text-align:center;
+  color:#64748b;
+  font-weight:800;
+}
+
+@media (max-width:980px){
+  .details-layout{
+    grid-template-columns:1fr;
+  }
+
+  .question-panel{
+    position:static;
+  }
+}
+
+@media (max-width:640px){
+  .wrap{
+    padding:0 14px;
+  }
+
+  .question-panel,
+  .answers-panel{
+    padding:18px;
+  }
+
+  .question-title{
+    font-size:28px;
+  }
+
+  .section-title{
+    font-size:24px;
+  }
+
+  .top-actions{
+    justify-content:center;
+  }
+
+  .top-actions .btn-local{
+    flex:1 1 140px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR الموحد -->
+<div id="navbar"></div>
+
+<div class="wrap">
+  <div class="details-layout">
+
+    <!-- RIGHT -->
+    <div class="question-panel">
+
+      <div class="top-actions">
+        <a href="questions.html" class="btn-local btn-outline">رجوع ←</a>
+        <a href="index.html" class="btn-local primary">إضافة سؤال +</a>
+        <a href="home.html" class="btn-local btn-outline">الرئيسية</a>
+      </div>
+
+      <div class="question-head">
+        <div class="question-meta" id="meta">...</div>
+        <div class="subject-badge" id="subject">...</div>
+        <h1 class="question-title" id="title">جارٍ التحميل...</h1>
+        <p class="question-desc" id="description">...</p>
+      </div>
+
+      <div class="question-help">
+        <h3>معلومة سريعة</h3>
+        <p>
+          هنا تظهر تفاصيل السؤال بشكل كامل، ويمكن للمستخدمين إضافة إجاباتهم أو الاستفادة من إجابة الذكاء الاصطناعي إن وجدت.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- LEFT -->
+    <div class="answers-panel">
+      <h2 class="section-title">الإجابات</h2>
+
+      <div id="answers" class="answers-list">
+        <div class="empty-box">جارٍ تحميل الإجابات...</div>
+      </div>
+<div id="answers" class="answers-list">
+  <div class="empty-box">...جار تحميل الإجابات</div>
+</div>
+
+<!-- AI FOLLOWUP -->
+<div class="answer-form" style="margin-top:15px;">
+  <div class="ai-followup-head" style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+    
+    <div class="ai-circle" style="
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#1976d2,#60a5fa);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 10px 24px rgba(25,118,210,.18);
+      flex:0 0 auto;
+    ">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true">
+        <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+      </svg>
+    </div>
+
+    <div>
+      <h3 style="margin:0; color:#1976d2; font-weight:900;">اسأل الذكاء مرة أخرى</h3>
+      <div style="font-size:13px; color:#64748b; margin-top:4px;">
+        اطلب شرحًا أو توضيحًا إضافيًا على إجابة الذكاء الاصطناعي
+      </div>
+    </div>
+  </div>
+
+  <textarea
+    id="aiFollowupText"
+    rows="4"
+    placeholder="اكتب سؤالك الإضافي للذكاء الاصطناعي هنا..."
+  ></textarea>
+
+  <div class="answer-actions" style="margin-top:10px;">
+    <button id="askAiAgain" class="send-btn">إرسال للذكاء الاصطناعي</button>
+  </div>
+
+  <p id="aiFollowupMsg" class="msg"></p>
+</div>
+
+<div class="answer-form">
+  <h3>أضف إجابة</h3>
+  <textarea id="answerText" rows="5" placeholder="اكتب الإجابة هنا..."></textarea>
+
+  <div class="answer-actions">
+    <button id="sendAnswer" class="send-btn">إرسال الإجابة</button>
+  </div>
+
+  <p id="msg" class="msg"></p>
+</div>
+      <div class="answer-form">
+        <h3>أضف إجابة</h3>
+        <textarea id="answerText" rows="5" placeholder="اكتب الإجابة هنا..."></textarea>
+
+        <div class="answer-actions">
+          <button id="sendAnswer" class="send-btn">إرسال الإجابة</button>
+        </div>
+
+        <p id="msg" class="msg"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const AI_USER_ID = 5;
+
+const metaEl = document.getElementById("meta");
+const titleEl = document.getElementById("title");
+const subjectEl = document.getElementById("subject");
+const descEl = document.getElementById("description");
+
+const answersEl = document.getElementById("answers");
+const msg = document.getElementById("msg");
+const sendBtn = document.getElementById("sendAnswer");
+const answerText = document.getElementById("answerText");
+
+function getUser(){
+  try{
+    return JSON.parse(localStorage.getItem("user"));
+  }catch{
+    return null;
+  }
+}
+
+function escapeHtml(str){
+  return (str || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+async function safeJson(res){
+  const text = await res.text();
+  try{
+    return JSON.parse(text);
+  }catch{
+    return null;
+  }
+}
+
+function showMsg(text, type){
+  msg.textContent = text;
+  msg.className = "msg " + (type || "");
+}
+
+async function loadQuestion(){
+  if(!id){
+    titleEl.textContent = "لم يتم تحديد رقم السؤال";
+    subjectEl.textContent = "بدون مادة";
+    descEl.textContent = "";
+    metaEl.textContent = "";
+    return;
+  }
+
+  const res = await fetch(`http://localhost:3000/api/questions/${id}`);
+  const q = await safeJson(res);
+
+  if(!res.ok || !q){
+    titleEl.textContent = "السؤال غير موجود";
+    subjectEl.textContent = "بدون مادة";
+    descEl.textContent = "";
+    metaEl.textContent = "";
+    return;
+  }
+
+  metaEl.textContent = `#${q.id} • ${new Date(q.created_at).toLocaleString()}`;
+  subjectEl.textContent = q.subject || "بدون مادة";
+  titleEl.textContent = q.title || "";
+  descEl.textContent = q.description || "";
+}
+
+async function loadAnswers(){
+  answersEl.innerHTML = "";
+
+  if(!id){
+    answersEl.innerHTML = `<div class="empty-box">لا يمكن عرض الإجابات بدون رقم سؤال.</div>`;
+    return;
+  }
+
+  const res = await fetch(`http://localhost:3000/api/questions/${id}/answers`);
+  const data = await safeJson(res);
+
+  if(!res.ok || !Array.isArray(data)){
+    answersEl.innerHTML = `<div class="empty-box">تعذر تحميل الإجابات.</div>`;
+    return;
+  }
+
+  if(data.length === 0){
+    answersEl.innerHTML = `<div class="empty-box">لا توجد إجابات بعد.</div>`;
+    return;
+  }
+
+  data.forEach(a => {
+    const isAI = Number(a.user_id) === AI_USER_ID;
+
+    if(isAI){
+      const wrap = document.createElement("div");
+      wrap.className = "ai-wrap";
+      wrap.innerHTML = `
+        <div class="ai-circle">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+          </svg>
+        </div>
+
+        <div class="ai-bubble">
+          <div class="ai-top">
+            <div class="ai-badge">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+              </svg>
+              إجابة AI
+            </div>
+
+            <div class="ai-time">${new Date(a.created_at).toLocaleString()}</div>
+          </div>
+
+          <p class="ai-text">${escapeHtml(a.answer)}</p>
+        </div>
+      `;
+      answersEl.appendChild(wrap);
+      return;
+    }
+
+    const div = document.createElement("div");
+    div.className = "answer-card";
+    div.innerHTML = `
+      <div class="answer-meta">
+        ${escapeHtml(a.user_name)} • ${new Date(a.created_at).toLocaleString()}
+      </div>
+      <p class="answer-text">${escapeHtml(a.answer)}</p>
+    `;
+    answersEl.appendChild(div);
+  });
+}
+
+sendBtn.addEventListener("click", async () => {
+  showMsg("", "");
+
+  if(!id){
+    showMsg("لا يمكن إرسال إجابة بدون رقم سؤال.", "err");
+    return;
+  }
+
+  const user = getUser();
+
+  if(!user || !user.id){
+    alert("لازم تسجل دخول أولاً لإضافة إجابة");
+    location.href = "login.html";
+    return;
+  }
+
+  const answer = answerText.value.trim();
+
+  if(!answer){
+    showMsg("اكتب إجابة أولاً.", "err");
+    return;
+  }
+
+  sendBtn.disabled = true;
+
+  try{
+    const res = await fetch(`http://localhost:3000/api/questions/${id}/answers`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user_id: user.id,
+        answer
+      })
+    });
+
+    const data = await safeJson(res);
+
+    if(!res.ok){
+      throw new Error((data && data.error) ? data.error : "حدث خطأ");
+    }
+
+    showMsg("تمت إضافة الإجابة ✅", "ok");
+    answerText.value = "";
+    await loadAnswers();
+
+  }catch(e){
+    showMsg(`فشل الإرسال ❌: ${e.message}`, "err");
+  }finally{
+    sendBtn.disabled = false;
+  }
+});
+
+(async function init(){
+  await loadQuestion();
+  await loadAnswers();
+})();
+
+const aiFollowupText = document.getElementById("aiFollowupText");
+const askAiAgainBtn = document.getElementById("askAiAgain");
+const aiFollowupMsg = document.getElementById("aiFollowupMsg");
+
+if (askAiAgainBtn) {
+  askAiAgainBtn.addEventListener("click", async () => {
+    const text = aiFollowupText.value.trim();
+
+    if (!text) {
+      aiFollowupMsg.textContent = "اكتب سؤالك أولاً";
+      return;
+    }
+
+    askAiAgainBtn.disabled = true;
+    aiFollowupMsg.textContent = "جار إرسال السؤال للذكاء الاصطناعي...";
+
+    try {
+      const res = await fetch(`http://localhost:3000/api/questions/${id}/ai-followup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt: text })
+      });
+
+      const data = await safeJson(res);
+
+      if (!res.ok) {
+        throw new Error((data && data.error) ? data.error : "حدث خطأ");
+      }
+
+      aiFollowupMsg.textContent = "تم إرسال السؤال بنجاح ✅";
+      aiFollowupText.value = "";
+
+      await loadAnswers();
+    } catch (e) {
+      aiFollowupMsg.textContent = `فشل الإرسال ❌: ${e.message}`;
+    } finally {
+      askAiAgainBtn.disabled = false;
+    }
+  });
+}
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

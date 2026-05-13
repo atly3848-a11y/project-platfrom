@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Academic Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+  --primary:#1976d2;
+  --primary-dark:#1257a6;
+  --bg:#f4f8ff;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* BASE */
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eef5ff 0%, #f8fbff 100%);
+  font-family:Tahoma, Arial, sans-serif;
+  color:var(--text);
+}
+
+/* HERO */
+.hero{
+  padding:70px 20px 34px;
+  text-align:center;
+}
+
+.hero-box{
+  max-width:1100px;
+  margin:auto;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(229,231,235,.9);
+  border-radius:24px;
+  padding:54px 24px 34px;
+  box-shadow:var(--shadow);
+}
+
+.hero h1{
+  font-size:52px;
+  margin:0 0 10px;
+  line-height:1.3;
+}
+
+.hero p{
+  color:#64748b;
+  font-size:20px;
+  margin:0;
+}
+
+.hero-buttons{
+  margin-top:24px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* BUTTONS */
+.btn{
+  padding:9px 15px;
+  border-radius:10px;
+  border:1px solid #1976d2;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+  transition:.2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+.btn-primary{
+  background:#1976d2;
+  color:#fff;
+}
+
+.btn-outline{
+  background:#fff;
+  color:#1976d2;
+}
+
+.btn-soft{
+  background:rgba(25,118,210,.08);
+  color:#1976d2;
+  border-color:rgba(25,118,210,.12);
+}
+
+/* STATS */
+.stats{
+  max-width:1100px;
+  margin:28px auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.stat-card{
+  background:#fff;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:right;
+}
+
+.stat-icon{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:rgba(25,118,210,.1);
+  color:#1976d2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(25,118,210,.12);
+  flex-shrink:0;
+}
+
+.stat-icon svg{
+  width:24px;
+  height:24px;
+  fill:#1976d2;
+}
+
+.stat-info{
+  flex:1;
+}
+
+.stat-title{
+  color:#64748b;
+  font-size:14px;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.stat-number{
+  font-size:32px;
+  font-weight:900;
+  color:#0f172a;
+}
+
+/* FEATURES */
+.features{
+  max-width:1100px;
+  margin:40px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  padding:0 20px;
+}
+
+.feature-card{
+  background:#fff;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+
+.feature-card h3{
+  margin:0 0 8px;
+}
+
+.feature-card p{
+  color:#64748b;
+  margin:0;
+  line-height:1.8;
+}
+
+/* LATEST QUESTIONS */
+.section{
+  max-width:1100px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size:32px;
+}
+
+.section-head p{
+  margin:6px 0 0;
+  color:#64748b;
+}
+
+.latest-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+}
+
+.question-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.question-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(25,118,210,.1);
+  color:#1976d2;
+  font-weight:900;
+  font-size:12px;
+  border:1px solid rgba(25,118,210,.16);
+}
+
+.q-meta{
+  color:#64748b;
+  font-size:13px;
+  font-weight:700;
+}
+
+.question-title{
+  margin:0;
+  font-size:24px;
+  line-height:1.5;
+}
+
+.question-desc{
+  margin:0;
+  color:#475569;
+  line-height:1.9;
+  min-height:72px;
+}
+
+.question-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:auto;
+}
+
+.pills{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.pill{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:800;
+  color:#334155;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.pill svg{
+  width:14px;
+  height:14px;
+  fill:#1976d2;
+}
+
+.empty-box{
+  background:#fff;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  border:1px dashed #cbd5e1;
+  padding:24px;
+  text-align:center;
+  color:#64748b;
+  font-weight:800;
+}
+
+/* AI BOX */
+.ai-box{
+  max-width:1100px;
+  margin:30px auto 0;
+  background:linear-gradient(135deg,#eef8ff,#effff5);
+  border:1px solid #dbeafe;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.ai-box-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.ai-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:#fff;
+  border:1px solid #dbeafe;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 18px rgba(25,118,210,.08);
+  flex-shrink:0;
+}
+
+.ai-icon svg{
+  width:28px;
+  height:28px;
+  fill:#1976d2;
+}
+
+.ai-box-text h3{
+  margin:0 0 6px;
+  font-size:28px;
+}
+
+.ai-box-text p{
+  margin:0;
+  color:#64748b;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  color:#64748b;
+}
+
+/* FLOATING BUTTONS */
+.whatsapp-btn,
+.guide-float{
+  position:fixed;
+  left:20px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transition:.2s;
+  z-index:999;
+}
+
+.whatsapp-btn:hover,
+.guide-float:hover{
+  transform:scale(1.08);
+}
+
+.whatsapp-btn{
+  bottom:20px;
+  background:#25D366;
+}
+
+.whatsapp-btn img{
+  width:32px;
+  height:32px;
+}
+
+.guide-float{
+  bottom:92px;
+  background:#1976d2;
+  text-decoration:none;
+}
+
+.guide-float svg{
+  width:28px;
+  height:28px;
+  fill:#fff;
+}
+
+.loading{
+  text-align:center;
+  color:#64748b;
+  font-weight:800;
+  padding:20px;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .hero h1{
+    font-size:38px;
+  }
+
+  .hero p{
+    font-size:17px;
+  }
+
+  .section-head h2{
+    font-size:28px;
+  }
+
+  .ai-box-left{
+    align-items:flex-start;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<!-- GUIDE FLOATING BUTTON -->
+<a href="guide.html" class="guide-float" title="الإرشادات" aria-label="الإرشادات">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 17c-.83 0-1.5-.67-1.5-1.5S11.17 16 12 16s1.5.67 1.5 1.5S12.83 19 12 19zm2.07-7.75l-.9.92c-.72.73-1.17 1.33-1.17 2.83h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+  </svg>
+</a>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a
+  href="https://wa.me/966501307173?text=السلام عليكم، أحتاج مساعدة في المنصة"
+  target="_blank"
+  class="whatsapp-btn"
+  title="تواصل واتساب"
+  aria-label="تواصل واتساب"
+>
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+<!-- NAVBAR الموحد -->
+<div id="navbar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-box">
+    <h1>منصة الاستشارات الأكاديمية الذكي</h1>
+
+    <p>
+      اسأل، جاوب، وتعلم مع طلاب وخبراء
+    </p>
+
+    <div class="hero-buttons">
+      <a href="questions.html" class="btn btn-primary">
+        تصفح الأسئلة
+      </a>
+
+      <a href="index.html" class="btn btn-outline">
+        إضافة سؤال
+      </a>
+     
+     <a href="categories.html" class="btn btn-outline">
+      تحليل التصنيفات
+ </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-title">عدد الأسئلة</div>
+          <div class="stat-number" id="questionsCount">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16v10H5.17L4 15.17V4zm0 14h16v2H4z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-title">عدد الإجابات</div>
+          <div class="stat-number" id="answersCount">0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LATEST QUESTIONS -->
+<div class="section">
+  <div class="section-head">
+    <div>
+      <h2>أحدث الأسئلة</h2>
+      <p>آخر 3 أسئلة تظهر مباشرة في الصفحة الرئيسية</p>
+    </div>
+
+    <a href="questions.html" class="btn btn-outline">عرض الكل</a>
+  </div>
+
+  <div id="latestQuestions" class="latest-grid">
+    <div class="loading">جارٍ تحميل آخر الأسئلة...</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+  <div class="feature-card">
+    <h3>طرح الأسئلة</h3>
+    <p>اطرح أي سؤال أكاديمي واحصل على إجابات بسرعة وسهولة.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>إجابات من الخبراء</h3>
+    <p>استفد من خبرة الطلاب والمدرسين والمستخدمين داخل المنصة.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>تنظيم حسب المادة</h3>
+    <p>سهولة الوصول للأسئلة حسب التخصص والمادة الأكاديمية.</p>
+  </div>
+
+</div>
+
+<!-- AI BOX -->
+<div class="ai-box">
+  <div class="ai-box-left">
+    <div class="ai-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+      </svg>
+    </div>
+
+    <div class="ai-box-text">
+      <h3>دعم ذكي داخل المنصة</h3>
+      <p>يمكن للمنصة تقديم إجابات أولية باستخدام الذكاء الاصطناعي لتسريع التعلم.</p>
+    </div>
+  </div>
+
+  <a href="signup.html" class="btn btn-primary">ابدأ الآن</a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  ©️ 2026 Academic Platform
+</div>
+
+<script>
+const API = "http://localhost:3000/api";
+
+function getUser(){
+  try{
+    return JSON.parse(localStorage.getItem("user"));
+  }catch{
+    return null;
+  }
+}
+
+async function safeJson(res){
+  const text = await res.text();
+  try{
+    return JSON.parse(text);
+  }catch{
+    return null;
+  }
+}
+
+function escapeHtml(str){
+  return (str || "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+async function loadStats(){
+  let questionsTotal = 0;
+  let answersTotal = 0;
+
+  try{
+    const user = getUser();
+    const viewer = user && user.id ? `?user_id=${encodeURIComponent(user.id)}` : "";
+    const res = await fetch(`${API}/questions${viewer}`);
+    const data = await safeJson(res);
+
+    if(res.ok && Array.isArray(data)){
+      questionsTotal = data.length;
+      answersTotal = data.reduce((sum, q) => sum + Number(q.answers_count || 0), 0);
+    }
+
+    document.getElementById("questionsCount").textContent = questionsTotal;
+    document.getElementById("answersCount").textContent = answersTotal;
+
+  }catch{
+    document.getElementById("questionsCount").textContent = 0;
+    document.getElementById("answersCount").textContent = 0;
+  }
+}
+
+async function loadLatestQuestions(){
+  const box = document.getElementById("latestQuestions");
+  box.innerHTML = `<div class="loading">جارٍ تحميل آخر الأسئلة...</div>`;
+
+  try{
+    const user = getUser();
+    const viewer = user && user.id ? `?user_id=${encodeURIComponent(user.id)}` : "";
+    const res = await fetch(`${API}/questions${viewer}`);
+    const data = await safeJson(res);
+
+    if(!res.ok || !Array.isArray(data)){
+      box.innerHTML = `<div class="empty-box">تعذر تحميل الأسئلة.</div>`;
+      return;
+    }
+
+    const latest = data.slice(0, 3);
+
+    if(!latest.length){
+      box.innerHTML = `<div class="empty-box">لا توجد أسئلة مضافة حالياً.</div>`;
+      return;
+    }
+
+    box.innerHTML = latest.map(q => `
+      <div class="question-card">
+        <div class="question-top">
+          <span class="badge">${escapeHtml(q.subject || "بدون مادة")}</span>
+          <span class="q-meta">#${q.id}</span>
+        </div>
+
+        <h3 class="question-title">${escapeHtml(q.title || "")}</h3>
+
+        <p class="question-desc">${escapeHtml(q.description || "")}</p>
+
+        <div class="question-footer">
+          <div class="pills">
+            <span class="pill">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v10H5.17L4 15.17V4zm0 14h16v2H4z"/>
+              </svg>
+              ${Number(q.answers_count || 0)} إجابة
+            </span>
+
+            <span class="pill">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              ${Number(q.likes_count || 0)} إعجاب
+            </span>
+          </div>
+
+          <a href="questionsD.html?id=${q.id}" class="btn btn-soft">
+            فتح التفاصيل
+          </a>
+        </div>
+      </div>
+    `).join("");
+
+  }catch{
+    box.innerHTML = `<div class="empty-box">حدث خطأ أثناء تحميل آخر الأسئلة.</div>`;
+  }
+}
+
+loadStats();
+loadLatestQuestions();
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

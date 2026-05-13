@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الإشعارات | Academic Platform</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .page-wrap{
+      max-width:1100px;
+      margin:24px auto;
+      padding:0 20px;
+    }
+
+    .page-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .page-head h1{
+      margin:0;
+      font-size:34px;
+      color:#0f172a;
+    }
+
+    .page-head p{
+      margin:6px 0 0;
+      color:#64748b;
+      font-weight:700;
+    }
+
+    .head-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .notif-page-card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:22px;
+      box-shadow:0 12px 30px rgba(15,23,42,.08);
+      overflow:hidden;
+    }
+
+    .notif-toolbar{
+      padding:16px 18px;
+      border-bottom:1px solid #eef2f7;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      background:linear-gradient(180deg,#fbfdff,#f8fbff);
+    }
+
+    .notif-toolbar .small-note{
+      color:#64748b;
+      font-weight:700;
+    }
+
+    .notif-list{
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .notif-item-card{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:16px;
+      border:1px solid #e5e7eb;
+      border-radius:18px;
+      background:#fff;
+      transition:.2s ease;
+    }
+
+    .notif-item-card:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 20px rgba(15,23,42,.06);
+    }
+
+    .notif-item-card.unread{
+      background:#f8fbff;
+      border-color:#dbeafe;
+    }
+
+    .notif-icon-box{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      background:linear-gradient(135deg,#eef7ff,#f8fbff);
+      border:1px solid #dbeafe;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      box-shadow:0 8px 18px rgba(25,118,210,.08);
+    }
+
+    .notif-icon-box svg{
+      width:22px;
+      height:22px;
+      fill:#1976d2;
+    }
+
+    .notif-content{
+      flex:1;
+    }
+
+    .notif-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:6px;
+    }
+
+    .notif-title{
+      font-size:16px;
+      font-weight:900;
+      color:#0f172a;
+    }
+
+    .notif-time{
+      color:#64748b;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .notif-message{
+      color:#475569;
+      line-height:1.9;
+      font-size:15px;
+    }
+
+    .notif-status{
+      margin-top:8px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      border:1px solid #e5e7eb;
+      background:#fff;
+      color:#475569;
+    }
+
+    .notif-status.unread{
+      background:#eef7ff;
+      border-color:#dbeafe;
+      color:#1976d2;
+    }
+
+    .empty-box{
+      padding:28px;
+      text-align:center;
+      color:#64748b;
+      font-weight:800;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid #1976d2;
+      background:#fff;
+      color:#1976d2;
+      font-weight:800;
+      text-decoration:none;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:#1976d2;
+      color:#fff;
+    }
+
+    @media (max-width:640px){
+      .page-wrap{
+        padding:0 14px;
+      }
+
+      .page-head h1{
+        font-size:28px;
+      }
+
+      .notif-item-card{
+        padding:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar"></div>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <div>
+        <h1>الإشعارات</h1>
+        <p>جميع التنبيهات المرتبطة بحسابك داخل المنصة</p>
+      </div>
+
+      <div class="head-actions">
+        <a href="home.html" class="btn">الرئيسية</a>
+        <button id="markAllBtn" class="btn btn-primary">تحديد الكل كمقروء</button>
+      </div>
+    </div>
+
+    <div class="notif-page-card">
+      <div class="notif-toolbar">
+        <div class="small-note">آخر الإشعارات تظهر أولاً</div>
+      </div>
+
+      <div id="notifList" class="notif-list">
+        <div class="empty-box">جارٍ تحميل الإشعارات...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getUser(){
+      try {
+        return JSON.parse(localStorage.getItem("user"));
+      } catch {
+        return null;
+      }
+    }
+
+    function safeTypeTitle(type){
+      if(type === "like") return "إعجاب جديد";
+      if(type === "answer") return "إجابة جديدة";
+      if(type === "ai") return "إجابة ذكية";
+      return "إشعار جديد";
+    }
+
+    function getTypeIcon(type){
+      if(type === "like"){
+        return `
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        `;
+      }
+
+      if(type === "answer"){
+        return `
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16v10H5.17L4 15.17V4zm0 14h16v2H4z"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2a2 2 0 0 1 2 2v1h1a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v1a2 2 0 1 1-4 0v-1H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4h1V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+        </svg>
+      `;
+    }
+
+    async function safeJson(res){
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadNotifications(){
+      const user = getUser();
+      const list = document.getElementById("notifList");
+
+      if(!user || !user.id){
+        location.href = "login.html";
+        return;
+      }
+
+      list.innerHTML = `<div class="empty-box">جارٍ تحميل الإشعارات...</div>`;
+
+      try{
+        const res = await fetch(`http://localhost:3000/api/notifications/${user.id}`);
+        const data = await safeJson(res);
+
+        if(!res.ok || !Array.isArray(data)){
+          list.innerHTML = `<div class="empty-box">تعذر تحميل الإشعارات.</div>`;
+          return;
+        }
+
+        if(!data.length){
+          list.innerHTML = `<div class="empty-box">لا توجد إشعارات حالياً.</div>`;
+          return;
+        }
+
+       list.innerHTML = data.map(n => `
+  <div class="notif-item-card ${Number(n.is_read) === 0 ? "unread" : ""}"
+       onclick="openNotification(${n.question_id || 0}, '${n.type}')">
+            <div class="notif-icon-box">
+              ${getTypeIcon(n.type)}
+            </div>
+
+            <div class="notif-content">
+              <div class="notif-top">
+                <div class="notif-title">${safeTypeTitle(n.type)}</div>
+                <div class="notif-time">${new Date(n.created_at).toLocaleString()}</div>
+              </div>
+
+              <div class="notif-message">${n.message || ""}</div>
+
+              <div class="notif-status ${Number(n.is_read) === 0 ? "unread" : ""}">
+                ${Number(n.is_read) === 0 ? "غير مقروء" : "تمت قراءته"}
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+      }catch{
+        list.innerHTML = `<div class="empty-box">حدث خطأ أثناء تحميل الإشعارات.</div>`;
+      }
+    }
+
+    async function markAllAsRead(){
+      const user = getUser();
+      if(!user || !user.id) return;
+
+      try{
+        await fetch("http://localhost:3000/api/notifications/read-all", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: user.id })
+        });
+
+        await loadNotifications();
+      }catch{
+        alert("تعذر تحديث الإشعارات");
+      }
+    }
+
+    document.getElementById("markAllBtn").addEventListener("click", markAllAsRead);
+
+    function openNotification(questionId, type){
+  if(!questionId) return;
+
+  window.location.href = `questionsD.html?id=${questionId}`;
+}
+    loadNotifications();
+
+  </script>
+
+  <script src="navbar.js"></script>
+</body>
+</html>
